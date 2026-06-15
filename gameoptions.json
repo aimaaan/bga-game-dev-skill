@@ -1,8 +1,10 @@
 [
     {
-        "name": "Grid Size",
+        "id": 100,
+        "name": "Starting Air Muka",
         "values": {
-            "1": { "name": "4x4", "tmdisplay": "4x4 grid" }
+            "1": { "name": "Standard (7)", "description": "Each star begins with 7 Air Muka.", "tmdisplay": "Air Muka 7" },
+            "2": { "name": "Quick drama (5)", "description": "Each star begins with 5 Air Muka for a faster, more savage show.", "tmdisplay": "Air Muka 5" }
         },
         "default": 1
     }
