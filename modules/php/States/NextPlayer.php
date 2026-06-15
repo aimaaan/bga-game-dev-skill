@@ -2,42 +2,41 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\MemoryCards\States;
+namespace Bga\Games\HighFrontier4\States;
 
 use Bga\GameFramework\StateType;
-use Bga\Games\MemoryCards\Game;
+use Bga\Games\HighFrontier4\Game;
 
+/**
+ * Passes control to the next faction. Once every faction has taken a turn the
+ * round is complete and we move on to Upkeep.
+ */
 class NextPlayer extends \Bga\GameFramework\States\GameState
 {
-
     function __construct(
         protected Game $game,
     ) {
-        parent::__construct($game,
-            id: 90,
+        parent::__construct(
+            $game,
+            id: 20,
             type: StateType::GAME,
             updateGameProgression: true,
         );
     }
 
-    /**
-     * Game state action, example content.
-     *
-     * The onEnteringState method of state `nextPlayer` is called everytime the current game state is set to `nextPlayer`.
-     */
-    function onEnteringState(int $activePlayerId) {
-
-        // Give some extra time to the active player when he completed an action
+    function onEnteringState(int $activePlayerId)
+    {
         $this->game->giveExtraTime($activePlayerId);
-        
         $this->game->activeNextPlayer();
 
-        // Go to another gamestate
-        $gameEnd = false; // Here, we would detect if the game is over to make the appropriate transition
-        if ($gameEnd) {
-            return EndScore::class;
-        } else {
-            return FirstSelection::class;
+        $taken = $this->game->globals->inc('turnsThisRound', 1);
+        $playerCount = (int) $this->game->getUniqueValueFromDB("SELECT COUNT(*) FROM `player`");
+
+        if ($taken >= $playerCount) {
+            $this->game->globals->set('turnsThisRound', 0);
+            return Upkeep::class;
         }
+
+        return PlayerTurn::class;
     }
 }

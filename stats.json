@@ -1,16 +1,36 @@
 {
     "table": {
-        "table_teststat1": {
+        "rounds_number": {
             "id": 10,
             "type": "int",
-            "name": "Games played"
+            "name": "Number of rounds"
         }
     },
     "player": {
-        "player_teststat1": {
-            "id": 10,
+        "patents_bought": {
+            "id": 20,
             "type": "int",
-            "name": "Matches found"
+            "name": "Patents bought"
+        },
+        "factories_built": {
+            "id": 21,
+            "type": "int",
+            "name": "Factories built"
+        },
+        "colonies_built": {
+            "id": 22,
+            "type": "int",
+            "name": "Colonies founded"
+        },
+        "prospect_attempts": {
+            "id": 23,
+            "type": "int",
+            "name": "Prospecting attempts"
+        },
+        "attacks_won": {
+            "id": 24,
+            "type": "int",
+            "name": "Conflicts won"
         }
     }
 }

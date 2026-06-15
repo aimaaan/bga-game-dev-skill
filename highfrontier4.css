@@ -1,0 +1,217 @@
+/**
+ * High Frontier 4 — interface styling.
+ *
+ * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
+ */
+
+#hf_board {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #e8edf2;
+}
+
+#hf_round {
+    align-self: center;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: #cfe3ff;
+}
+
+/* ----------------------------- solar-system map ----------------------- */
+
+#hf_map {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 340px;
+    background:
+        radial-gradient(circle at 16% 64%, rgba(80, 140, 255, 0.25), transparent 22%),
+        radial-gradient(ellipse at center, #0b1733 0%, #05080f 100%);
+    border: 1px solid #25406b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#hf_edges {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#hf_edges line {
+    stroke: rgba(120, 165, 230, 0.35);
+    stroke-width: 0.3;
+    stroke-dasharray: 1 1;
+}
+
+.hf_site {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 84px;
+    min-height: 54px;
+    padding: 4px;
+    box-sizing: border-box;
+    background: rgba(12, 22, 40, 0.85);
+    border: 2px solid #466;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.1s;
+    z-index: 2;
+}
+
+.hf_site:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.hf_earth {
+    background: radial-gradient(circle, #1b5fb0, #0a2f5c);
+    border-color: #4ea1ff;
+    width: 70px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hf_site_dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 0 auto;
+}
+
+.hf_site_name { font-size: 12px; font-weight: bold; margin-top: 2px; }
+.hf_site_val { font-size: 10px; opacity: 0.8; }
+
+.hf_site_marks {
+    position: absolute;
+    top: -10px;
+    right: -8px;
+    display: flex;
+    gap: 2px;
+}
+
+.hf_factory, .hf_bernal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #fff;
+    box-shadow: 0 0 3px #000;
+}
+
+.hf_bernal { background: #111; border: 2px solid #fff; }
+
+.hf_rocket {
+    position: absolute;
+    bottom: -8px;
+    left: -8px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    border-radius: 50%;
+    box-shadow: 0 0 4px #000;
+    z-index: 3;
+}
+
+/* selection + feedback */
+.hf_selectable {
+    box-shadow: 0 0 0 3px #ffd54a, 0 0 12px #ffd54a;
+    cursor: pointer;
+}
+
+.hf_flash_ok { animation: hf_ok 0.9s; }
+.hf_flash_bad { animation: hf_bad 0.9s; }
+@keyframes hf_ok { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 4px #4caf50, 0 0 16px #4caf50; } }
+@keyframes hf_bad { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 4px #e53935, 0 0 16px #e53935; } }
+
+/* ----------------------------- panels / cards ------------------------- */
+
+#hf_panels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hf_section {
+    flex: 1 1 220px;
+    background: rgba(10, 18, 32, 0.6);
+    border: 1px solid #25406b;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+.hf_section h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #9fc1ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hf_cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 40px;
+}
+
+.hf_card {
+    width: 96px;
+    box-sizing: border-box;
+    padding: 5px 6px;
+    border-radius: 6px;
+    background: #16233d;
+    border: 1px solid #34507f;
+    font-size: 11px;
+    cursor: default;
+}
+
+.hf_card_type { font-size: 9px; text-transform: uppercase; opacity: 0.7; letter-spacing: 1px; }
+.hf_card_name { font-weight: bold; font-size: 12px; margin: 1px 0; }
+.hf_card_stats { font-size: 12px; }
+.hf_card_cost { font-size: 10px; opacity: 0.75; margin-top: 2px; }
+
+.hf_type_thruster { border-left: 4px solid #ff7043; }
+.hf_type_gwthruster { border-left: 4px solid #ff3d00; }
+.hf_type_robonaut { border-left: 4px solid #ffd54a; }
+.hf_type_refinery, .hf_type_generator { border-left: 4px solid #29b6f6; }
+.hf_type_freighter { border-left: 4px solid #26c6da; }
+.hf_type_reactor { border-left: 4px solid #ab47bc; }
+.hf_type_radiator { border-left: 4px solid #8d99ae; }
+
+.hf_future { background: #2a1f3d; border-color: #6a4ca0; width: 110px; }
+.hf_future.claimed { opacity: 0.55; }
+.hf_future_owner { font-size: 10px; font-weight: bold; margin-top: 2px; }
+
+/* ----------------------------- player panel --------------------------- */
+
+.hf_panel_counters {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+@media (max-width: 740px) {
+    .hf_site { width: 64px; }
+    .hf_card { width: 88px; }
+}

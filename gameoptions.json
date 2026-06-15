@@ -1,9 +1,38 @@
 [
     {
-        "name": "Grid Size",
+        "id": 100,
+        "name": "Module 1 — Terawatt",
         "values": {
-            "1": { "name": "4x4", "tmdisplay": "4x4 grid" }
+            "0": { "name": "Off", "description": "Core game only." },
+            "1": { "name": "On", "tmdisplay": "Module 1: Terawatt", "description": "Adds Freighter and GW-Thruster patent decks plus Futures (special victory-point goals)." }
         },
         "default": 1
+    },
+    {
+        "id": 101,
+        "name": "Module 2 — Colonization",
+        "values": {
+            "0": { "name": "Off", "description": "No colonies." },
+            "1": { "name": "On", "tmdisplay": "Module 2: Colonization", "description": "Upgrade factories into Bernal colonies for extra victory points, income and colonists." }
+        },
+        "default": 1
+    },
+    {
+        "id": 102,
+        "name": "Module 3 — Conflict",
+        "values": {
+            "0": { "name": "Off", "description": "Peaceful industrialization." },
+            "1": { "name": "On", "tmdisplay": "Module 3: Conflict", "description": "Enables the War of Independence: attack and capture rival factories." }
+        },
+        "default": 1
+    },
+    {
+        "id": 110,
+        "name": "Game length",
+        "values": {
+            "1": { "name": "Short (8 rounds)" },
+            "2": { "name": "Standard (12 rounds)" }
+        },
+        "default": 2
     }
 ]

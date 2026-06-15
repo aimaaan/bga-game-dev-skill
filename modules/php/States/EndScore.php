@@ -2,33 +2,32 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\MemoryCards\States;
+namespace Bga\Games\HighFrontier4\States;
 
 use Bga\GameFramework\StateType;
-use Bga\Games\MemoryCards\Game;
+use Bga\Games\HighFrontier4\Game;
 
 const ST_END_GAME = 99;
 
+/**
+ * Final scoring: colonist bonus and aqua tie-breaker, then end the game.
+ * The faction with the most victory points wins.
+ */
 class EndScore extends \Bga\GameFramework\States\GameState
 {
-
     function __construct(
         protected Game $game,
     ) {
-        parent::__construct($game,
-            id: 98,
+        parent::__construct(
+            $game,
+            id: 90,
             type: StateType::GAME,
         );
     }
 
-    /**
-     * Game state action, example content.
-     *
-     * The onEnteringState method of state `EndScore` is called just before the end of the game.
-     */
-    public function onEnteringState() {
-        // Here, we would compute scores if they are not updated live, and compute average statistics
-
+    public function onEnteringState()
+    {
+        $this->game->applyFinalScoring();
         return ST_END_GAME;
     }
 }
