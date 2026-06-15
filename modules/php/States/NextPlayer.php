@@ -2,14 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\MemoryCards\States;
+namespace Bga\Games\DramaPukul7\States;
 
 use Bga\GameFramework\StateType;
-use Bga\Games\MemoryCards\Game;
+use Bga\GameFramework\States\GameState;
+use Bga\Games\DramaPukul7\Game;
 
-class NextPlayer extends \Bga\GameFramework\States\GameState
+/**
+ * End-of-turn bookkeeping: enforce the hand limit, check whether only one star
+ * remains, and otherwise pass play to the next surviving player.
+ */
+class NextPlayer extends GameState
 {
-
     function __construct(
         protected Game $game,
     ) {
@@ -20,24 +24,32 @@ class NextPlayer extends \Bga\GameFramework\States\GameState
         );
     }
 
-    /**
-     * Game state action, example content.
-     *
-     * The onEnteringState method of state `nextPlayer` is called everytime the current game state is set to `nextPlayer`.
-     */
-    function onEnteringState(int $activePlayerId) {
+    function onEnteringState(int $activePlayerId)
+    {
+        // Enforce the hand limit on the star who just played (discard oldest first).
+        $hand = array_keys($this->game->getCollectionFromDB(
+            "SELECT `card_id` FROM `card` WHERE `card_location` = 'hand' AND `card_location_arg` = $activePlayerId ORDER BY `card_id` ASC"
+        ));
+        $excess = count($hand) - Game::HAND_LIMIT;
+        if ($excess > 0) {
+            $toDiscard = array_slice($hand, 0, $excess);
+            Game::DbQuery("UPDATE `card` SET `card_location` = 'discard', `card_location_arg` = 0 WHERE `card_id` IN (" . implode(",", $toDiscard) . ")");
+            $this->bga->notify->player($activePlayerId, "discardPrivate", "", ["card_ids" => array_map("intval", $toDiscard)]);
+            $this->bga->notify->all("discardPublic", clienttranslate('${player_name} discards down to the hand limit'), [
+                "player_id" => $activePlayerId,
+                "player_name" => $this->game->getPlayerNameById($activePlayerId),
+                "count" => $excess,
+            ]);
+        }
 
-        // Give some extra time to the active player when he completed an action
+        // Last star standing wins the show.
+        if (count($this->game->getAlivePlayerIds()) <= 1) {
+            return EndScore::class;
+        }
+
         $this->game->giveExtraTime($activePlayerId);
-        
         $this->game->activeNextPlayer();
 
-        // Go to another gamestate
-        $gameEnd = false; // Here, we would detect if the game is over to make the appropriate transition
-        if ($gameEnd) {
-            return EndScore::class;
-        } else {
-            return FirstSelection::class;
-        }
+        return StartTurn::class;
     }
 }

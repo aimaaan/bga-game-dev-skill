@@ -1,0 +1,250 @@
+/**
+ *------
+ * BGA framework: Gregory Isabelli & Emmanuel Colin & BoardGameArena
+ * DramaPukul7 implementation : © aimaaan
+ *
+ * dramapukul7.css
+ *
+ * Layout and styling for the "Drama Pukul 7" table.
+ */
+
+#dp7_table {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 10px;
+}
+
+.dp7_section_title {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #4a2c1a;
+}
+
+/* ---------- Asset market ---------- */
+#dp7_market {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 150px;
+}
+
+/* ---------- Player boards ---------- */
+#dp7_board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dp7_player {
+    border: 2px solid #c9a06a;
+    border-radius: 10px;
+    padding: 8px 10px;
+    min-width: 200px;
+    background: #fff8ef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    transition: opacity 0.4s, box-shadow 0.2s;
+}
+
+.dp7_player.dp7_targetable {
+    cursor: pointer;
+    box-shadow: 0 0 0 3px #ff5252, 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dp7_player.dp7_targetable:hover {
+    background: #ffecec;
+}
+
+.dp7_player.dp7_eliminated {
+    opacity: 0.45;
+    filter: grayscale(0.8);
+}
+
+.dp7_player_name {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.dp7_stats {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.dp7_air_muka {
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.dp7_heart_full {
+    color: #e53935;
+}
+
+.dp7_heart_empty {
+    color: #d8c4ad;
+}
+
+.dp7_wang::before {
+    content: "💰 ";
+}
+
+.dp7_shield {
+    color: #1565c0;
+}
+
+.dp7_shield::before {
+    content: "🛡️ ";
+}
+
+.dp7_handcount::before {
+    content: "🃏 ";
+}
+
+.dp7_assets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+/* ---------- Hand ---------- */
+#dp7_myhand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 150px;
+    padding: 8px;
+    border-top: 2px dashed #c9a06a;
+}
+
+/* ---------- Cards ---------- */
+.dp7_card {
+    width: 110px;
+    height: 150px;
+    border-radius: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    user-select: none;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dp7_card.dp7_blue {
+    background: linear-gradient(160deg, #3949ab, #1a237e);
+    border: 2px solid #283593;
+}
+
+.dp7_card.dp7_green {
+    background: linear-gradient(160deg, #2e7d32, #1b5e20);
+    border: 2px solid #256528;
+}
+
+.dp7_card_name {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 4px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dp7_card_icon {
+    font-size: 30px;
+    text-align: center;
+    margin: 2px 0;
+}
+
+.dp7_card_text {
+    font-size: 11px;
+    line-height: 1.25;
+    flex: 1;
+}
+
+.dp7_card_cost {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: #ffd54f;
+    color: #4a2c1a;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 1px 7px;
+    font-size: 12px;
+}
+
+/* mini asset cards shown on a player board */
+.dp7_asset_mini {
+    width: 84px;
+    height: 56px;
+    font-size: 10px;
+    padding: 5px;
+    justify-content: center;
+}
+
+.dp7_asset_mini .dp7_card_name {
+    font-size: 11px;
+    margin: 0;
+}
+
+.dp7_asset_mini .dp7_card_text,
+.dp7_asset_mini .dp7_card_cost,
+.dp7_asset_mini .dp7_card_icon {
+    display: none;
+}
+
+/* clickable / selected states */
+.dp7_clickable {
+    cursor: pointer;
+}
+
+.dp7_clickable:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dp7_card.dp7_selected {
+    transform: translateY(-10px);
+    box-shadow: 0 0 0 3px #ffd54f, 0 8px 14px rgba(0, 0, 0, 0.4);
+}
+
+.dp7_card.dp7_unaffordable {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* hit / heal flashes */
+@keyframes dp7_hit {
+    0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.9); }
+    100% { box-shadow: 0 0 0 16px rgba(229, 57, 53, 0); }
+}
+
+.dp7_player.dp7_flash_hit {
+    animation: dp7_hit 0.6s ease-out;
+}
+
+@keyframes dp7_heal {
+    0% { box-shadow: 0 0 0 0 rgba(67, 160, 71, 0.9); }
+    100% { box-shadow: 0 0 0 16px rgba(67, 160, 71, 0); }
+}
+
+.dp7_player.dp7_flash_heal {
+    animation: dp7_heal 0.6s ease-out;
+}
+
+@keyframes dp7_block {
+    0% { box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.9); }
+    100% { box-shadow: 0 0 0 16px rgba(21, 101, 192, 0); }
+}
+
+.dp7_player.dp7_flash_block {
+    animation: dp7_block 0.6s ease-out;
+}

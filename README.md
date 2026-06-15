@@ -1,64 +1,80 @@
-# MemoryCards - Board Game Arena Implementation
+# Drama Pukul 7 - Board Game Arena Implementation
 
-A classic memory game (Concentration/Pairs) implemented on the Board Game Arena (BGA) platform.
-
----
-
-## 📺 Gameplay Demo
-
-[![MemoryCards Gameplay Demo](https://img.youtube.com/vi/85roFRfDDZI/0.jpg)](https://www.youtube.com/watch?v=85roFRfDDZI)
-
-_Watch the game in action on YouTube: [MemoryCards Gameplay Demo](https://www.youtube.com/watch?v=85roFRfDDZI)_
+A digital adaptation of **Drama Pukul 7**, the Malaysian "7 o'clock soap opera" party card game by [No Name Games](https://nonamegames.org/products/drama-pukul-7), built for the Board Game Arena (BGA) platform.
 
 ---
 
 ## 🚀 Overview
 
-**MemoryCards** is a digital adaptation of the timeless memory-testing card game. Players take turns flipping two cards from a hidden grid, searching for pairs with matching colors and labels.
+Every player is the star of a melodramatic Malay TV drama. The only way to become the **sole Main Character** is to publicly destroy everyone else's **Air Muka** (dignity / face value). Condemn your rivals, slander them, slap them, faint dramatically — whatever it takes to be the last star standing.
 
-This project was built using **AI** and the [**bga-game-dev-skill**](https://github.com/krishnashed/bga-game-dev-skill) to demonstrate modern, automated development workflows for the BGA platform.
+This project was built using **AI** and the [**bga-game-dev-skill**](https://github.com/krishnashed/bga-game-dev-skill) to demonstrate modern, automated development workflows for the BGA platform. It is a faithful-in-spirit, fully self-contained ruleset (the published game is a free-form party game with Malay-language cards).
 
 ### ✨ Key Features
 
-- **Multiplayer Support:** 2 to 4 players.
-- **Interactive 3D Grid:** Smooth CSS-based card flipping animations.
-- **Real-time Synchronization:** State-based logic ensures all players see the same board state simultaneously.
-- **Responsive Design:** Optimized for various screen sizes.
+- **Multiplayer:** 2 to 6 players, last-star-standing elimination.
+- **Two decks:** blue "drama" action cards and green "asset" cards bought with money.
+- **Tactical defence:** Pengsan shields, a Bodyguard, and a Peguam (lawyer) immune to slander.
+- **Animated table:** heart-based Air Muka tracker with hit / heal / block flashes.
+
+---
+
+## 🎮 How to Play
+
+Each player starts with **7 Air Muka**, **$2 million** and **4 drama cards**.
+
+On your turn:
+
+1. **Income** — gain $1 million (plus income from any assets you own).
+2. **Draw** — draw one drama card.
+3. **Act** — play any number of drama cards, and buy at most one asset, then **End turn**.
+
+You are eliminated when your Air Muka reaches **0**. The last star with Air Muka left wins the show.
+
+### Drama cards (blue)
+
+| Card | Effect |
+|------|--------|
+| **Kutuk** (Condemn) | Remove 1 Air Muka from a rival |
+| **Tampar** (Slap) | Remove 2 Air Muka from a rival |
+| **Fitnah** (Slander) | Remove 1 Air Muka from *every* rival |
+| **Menangis** (Cry) | Restore 2 of your own Air Muka |
+| **Pengsan** (Faint) | Gain a shield that blocks the next attack on you |
+| **Gosip** (Gossip) | Draw 2 drama cards |
+
+### Asset cards (green, bought from the market)
+
+| Card | Cost | Effect |
+|------|------|--------|
+| **Kereta Mewah** (Luxury car) | $3 | +1 income each turn |
+| **Rumah Banglo** (Mansion) | $6 | +2 income each turn |
+| **Bodyguard** | $4 | Blocks one attack against you per round |
+| **Peguam** (Lawyer) | $4 | Immune to Fitnah (slander) |
+| **Posting Viral** | $5 | Your Kutuk and Tampar deal +1 damage |
 
 ---
 
 ## 🛠️ Technical Implementation
 
-This project leverages modern 2025/2026 development patterns for the BGA Studio environment.
+Modern 2025/2026 BGA Studio patterns:
 
-### Built with `bga-game-dev-skill`
+- **Backend (PHP 8+):** Namespaced State Classes in `modules/php/States/` (`StartTurn`, `PlayerTurn`, `NextPlayer`, `EndScore`) using PHP attributes (`#[PossibleAction]`) for action routing, secure randomization (`bga_rand`), `playerScore` ranking and `eliminatePlayer` for knock-outs.
+- **Frontend (JS ESM):** `modules/js/Game.js` extends the `this.bga` hub with promise-based async notifications for frame-perfect animations, private hand notifications, and a two-step "select card → target rival" interaction.
+- **Persistence:** A single `card` table (blue/green, multiple locations) plus custom `player` columns (`player_air_muka`, `player_wang`, `player_shield`, …) defined in `dbmodel.sql`.
 
-The entire logic was orchestrated using a specialized AI agent focused on BGA best practices:
+### 📂 Project Structure
 
-- **Modular State Machine:** Moving away from monolithic PHP files.
-- **ESM Frontend:** Modern JavaScript modules (ESM).
-- **Automated Validation:** Ensures compliance with BGA framework standards.
-
-### Architecture Highlights
-
-- **Backend (PHP 8+):** Uses Namespaced State Classes in `modules/php/States/` and PHP Attributes for action routing.
-- **Frontend (JS ESM):** Asynchronous notification handling with `async/await` for frame-perfect animations.
-- **Persistence:** A robust SQL schema in `dbmodel.sql` tracking card states (Hidden, Revealed, Matched).
-
----
-
-## 📂 Project Structure
-
-- `modules/php/States/`: Backend state logic and transition handlers.
+- `modules/php/Game.php`: Card catalogue, setup, and shared game logic (damage, healing, elimination).
+- `modules/php/States/`: Turn-based state machine.
 - `modules/js/Game.js`: Frontend ESM controller.
+- `dramapukul7.css`: Table, cards and animations.
 - `dbmodel.sql`: Database schema.
-- `memorycards.css`: 3D flip effects and layout.
+- `gameinfos.inc.php`, `gameoptions.json`, `stats.json`: Game metadata, the optional "Quick drama (5 Air Muka)" variant, and statistics.
 
 ---
 
 ## 📄 License
 
-This project is released under the **Board Game Arena (BGA) License**.
-See `LICENCE_BGA` for full details.
+This project is released under the **Board Game Arena (BGA) License**. See `LICENCE_BGA` for full details.
 
-_“This code has been produced on the BGA studio platform for use on https://boardgamearena.com”_
+_"This code has been produced on the BGA studio platform for use on https://boardgamearena.com"_

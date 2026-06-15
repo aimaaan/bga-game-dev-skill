@@ -1,16 +1,26 @@
 {
     "table": {
-        "table_teststat1": {
+        "turns_number": {
             "id": 10,
             "type": "int",
-            "name": "Games played"
+            "name": "Number of turns"
         }
     },
     "player": {
-        "player_teststat1": {
+        "damage_dealt": {
             "id": 10,
             "type": "int",
-            "name": "Matches found"
+            "name": "Air Muka damage dealt"
+        },
+        "attacks_blocked": {
+            "id": 11,
+            "type": "int",
+            "name": "Attacks blocked"
+        },
+        "assets_bought": {
+            "id": 12,
+            "type": "int",
+            "name": "Assets bought"
         }
     }
 }
